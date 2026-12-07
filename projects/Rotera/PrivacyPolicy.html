@@ -62,7 +62,7 @@
     <section class="section pt-30">
       <div class="container">
       <article class="doc">
-        <p>Rotera stores only what it needs to run your team's schedule. It has no ads and no analytics, and your data is never sold.</p>
+        <p>Rotera stores only what it needs to run your team's schedule. It has no ads and no analytics, and your data is never sold. Last updated: 7 December 2026.</p>
         <h2>Data Stored by the App</h2>
         <ul>
           <li>Your account: email address, password (stored securely by our authentication provider), name and role. If you use Sign in with Apple, we receive the name and email Apple shares with us, which can be a private relay address.</li>
@@ -72,7 +72,7 @@
           <li>Your shift wishes, your weekly shift cap, cover requests and shift trades</li>
           <li>Hours you log, tips if your team tracks them, and your hourly rate</li>
           <li>Notifications: a device token so we can send you push notifications, your notification settings, and the list of notifications shown under the bell</li>
-          <li>Your organization's plan: which plan it has, when the trial or paid period ends and whether the subscription renews. Payment itself is handled by Apple; Rotera never sees your card or Apple Account details</li>
+          <li>Your organization's plan: which plan it has, when the trial or paid period ends and whether the subscription renews. Payment itself is handled by Apple or Google; Rotera never sees your card, Apple Account or Google Account details</li>
         </ul>
         <h2>Who Can See It</h2>
         <ul>
@@ -82,7 +82,7 @@
           <li>Nobody outside your organization can see your organization's data. Profile photos are kept in private storage that only members of your organization can open.</li>
         </ul>
         <h2>Where Your Data Lives</h2>
-        <p>Rotera's data is stored with Supabase, our database and sign-in provider. Push notifications are delivered through Apple Push Notification service. Subscriptions are sold by Apple through the App Store; RevenueCat, our subscription service, receives the purchase record and your organization's ID (no name or email) so the plan applies to the whole team. Your appearance and language settings and your sign-in session are kept on your device.</p>
+        <p>Rotera's data is stored with Supabase, our database and sign-in provider. Push notifications are delivered through Apple Push Notification service on iPhone and Google Firebase Cloud Messaging on Android. Subscriptions are sold through the Apple App Store and Google Play; RevenueCat, our subscription service, receives the purchase record and your organization's ID (no name or email) so the plan applies to the whole team. Your appearance and language settings and your sign-in session are kept on your device.</p>
         <h2>Permissions</h2>
         <ul>
           <li>Notifications, to tell you about covers, trades, a published schedule, changes to your shifts and the wish deadline. Each kind can be switched off in Settings &rarr; Notifications.</li>
@@ -96,14 +96,16 @@
           <li>Sell or share your data with third parties for marketing</li>
           <li>Access your location or contacts</li>
         </ul>
-        <h2>Deleting Your Account</h2>
-        <p>You can delete your account at any time inside the app: open Profile (or Team), tap the gear icon, open Settings and choose Delete account at the bottom. Rotera asks you to confirm first.</p>
+        <h2 id="delete-account">Deleting Your Account</h2>
+        <p>You can delete your Rotera account at any time, in the iPhone or Android app or on the web at <a href="https://rotera.slon3studio.si">rotera.slon3studio.si</a>, without installing anything: sign in, open Profile (or Team), tap the gear icon, open Settings and choose Delete account at the bottom. Rotera asks you to confirm first.</p>
+        <p>If you can't sign in, email <a href="mailto:slon3studio@gmail.com?subject=Rotera%20account%20deletion">slon3studio@gmail.com</a> from the address you use in Rotera and ask for your account to be deleted. We delete it within 30 days and confirm by email.</p>
         <ul>
           <li>Your account, profile, profile picture, shift wishes, logged hours, tips, hourly rate, notifications, cover requests and shift trades are deleted permanently.</li>
           <li>If you signed up with Sign in with Apple, Rotera also revokes its access to your Apple Account.</li>
           <li>Shifts you already worked stay on your organization's schedule without your name.</li>
           <li>If you are your organization's only manager, the whole organization is deleted too, including its schedule and the data of all its members. The app warns you about this before you confirm.</li>
-          <li>An App Store subscription is not cancelled by deleting your account. If you are the only manager and the subscription still renews, the app asks you to cancel it first.</li>
+          <li>An App Store or Google Play subscription is not cancelled by deleting your account. If you are the only manager and the subscription still renews, the app asks you to cancel it first.</li>
+          <li>We keep no copy of deleted data. Records the law requires us to keep, such as invoices, stay with the store or payment provider that issued them.</li>
         </ul>
         <p>Deletion can't be undone.</p>
         <h2>Contact</h2>
