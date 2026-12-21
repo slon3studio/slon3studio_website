@@ -1,0 +1,25 @@
+{
+  "name": "slon3studio-website-tests",
+  "private": true,
+  "description": "Development-only browser tests and audits for the slon3studio static website. Not part of the deployed site.",
+  "type": "module",
+  "scripts": {
+    "serve": "node server.mjs",
+    "test": "playwright test --project=chromium-desktop --project=chromium-mobile --project=webkit-desktop --project=webkit-mobile",
+    "test:all": "playwright test --project=chromium-desktop --project=chromium-mobile --project=webkit-desktop --project=webkit-mobile --project=firefox-desktop",
+    "test:quick": "playwright test --project=chromium-desktop",
+    "test:firefox": "playwright test --project=firefox-desktop",
+    "test:a11y": "playwright test a11y --project=chromium-desktop --project=chromium-mobile",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:all": "playwright test --project=visual --project=visual-webkit --project=visual-firefox",
+    "report": "playwright show-report reports/html",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "seo": "node scripts/seo-audit.mjs",
+    "browsers": "playwright install chromium webkit firefox"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "lighthouse": "^13.9.1"
+  }
+}

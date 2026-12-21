@@ -1,0 +1,22 @@
+# Technical debt
+
+Prioritised by risk of breaking something or slowing future work. None of these affect
+visitors today in a serious way.
+
+| ID | Priority | Area | Debt | Why it matters | Suggested fix | Complexity |
+|---|---|---|---|---|---|---|
+| TD-01 | High → done once the owner sets it | Process | The repository root was deployed as-is; any committed file was public | Committing docs/tests (or a secret) publishes it | Cloudflare build step to `dist/` (DEPLOYMENT.md). Keep the exclude list up to date | Low |
+| TD-02 | Medium | HTML | Header, footer, `<head>` boilerplate and CSP are copied into 54 pages (+89 stubs); EN and SL twins are separate files | Every shared change is a 54-file find/replace; drift is easy (e.g. a missing CSP host) | Keep static output, but generate it: a tiny Node script with partials (no framework), or at least a check script that diffs the shared blocks. Tests already catch missing sitemap entries, broken links and hreflang | Medium |
+| TD-03 | Medium | Content | Prices live in ~8 places per language (services, home, plans, finder, contact options, SL twins) plus `data-promo` | Price changes have been made several times already; one missed spot shows a wrong price | Single price table (JSON) + generator, or a test that checks all `data-price` values per package match | Low (test) / Medium (generator) |
+| TD-04 | Medium | CSS | 4,136 lines in one file with four override layers appended at the end ("Premium layer", "Mature pass", "Polish", "Clean & premium pass 2"), 23 `!important` | Hard to know which rule wins; ~10–14 KiB unused CSS per page | Fold layers into the original component blocks, delete dead rules (`.hero-art`, `.tap-hint`, `.boop`, elephant animation, old eyebrow chip), keep tokens. Use the responsive screenshots as a before/after check | Medium |
+| TD-05 | Medium | Forms | Quote form has no `action`/`method`; without JS it submits with GET to the same URL with personal data in the query string | Privacy and broken no-JS path | `method="post" action="https://formspree.io/f/…"` (CSP already allows it) | Low |
+| TD-06 | Medium | Security | No HTTP security headers beyond Pages defaults: no HSTS, no `frame-ancestors`/`X-Frame-Options`, no `Permissions-Policy` | Clickjacking protection cannot be set via `<meta>` CSP. Older notes said "not possible on GitHub Pages"; on Cloudflare Pages it is | `_headers` file (DEPLOYMENT.md) | Low |
+| TD-07 | Medium | Time bomb | `PROMO.until = "2026-12-31"` | After 31 Dec the promo disappears by itself (tested), but ads, Instagram posts and any copy mentioning −50 % must be updated the same day | Decide the January offer; remove or update ad material | Low |
+| TD-08 | Low | URLs | 89 meta-refresh redirect stubs | Needed for App Store links; a `_redirects` file would be cleaner (SEO-05) | `_redirects` 301s + keep stubs as fallback | Low–Medium |
+| TD-09 | Low | Local dev | `script.js` and `assets/redirect.js` rewrite links to `.html` on localhost | Dev-only code shipped to visitors; with the new `tests/server.mjs` (clean URLs) it is no longer needed | Remove once everyone previews with `npm run serve` | Low |
+| TD-10 | Low | Assets | Unused tracked files: `logo-mark.png` (291 KB), `logo-mark-light.png` (94 KB), `logo-192.png`; 256 px app icons for 48 px slots; screenshots without responsive variants | Repo weight, page weight (PERF-01) | Delete unused after owner OK; add WebP/AVIF variants | Low |
+| TD-11 | Low | Docs | `README.md` and old notes say "GitHub Pages" and describe the `/pages/` era partly | Misleading for future work | Update README when the owner agrees (README is public today) | Low |
+| TD-12 | Low | Third parties | Google Fonts, Cloudflare email obfuscation script | Two extra origins, extra script | Self-host fonts (PERF-02); turn obfuscation off (SEO-11) | Low |
+| TD-13 | Low | Testing | Firefox engine fails to start on macOS 27 with Playwright 1.66.1 | Firefox untested | Retry after a Playwright update, or run Firefox tests in CI (Linux) | Low |
+| TD-video-controls | Info | WebKit | Playwright's WebKit logs "Button failed to load … blob:" for native video control icons, probably because the CSP `img-src` has no `blob:` | Not seen on real devices yet | Check video controls on a real iPhone/Mac Safari; add `blob:` to `img-src` only if icons are missing | Low |
+| TD-14 | Low | Markup | `aria-current="page"` on parent section links; unlabeled header `<nav>`; heading skips | Small a11y/SEO polish | See A11Y-03/04/07 | Low |
