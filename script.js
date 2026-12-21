@@ -5,6 +5,8 @@ const STUDIO_EMAIL = "slon3studio@gmail.com";
 // Formspree form IDs. Create two forms on formspree.io (one for project requests, one for the
 // newsletter) and paste each ID here, e.g. "xyzabcde" from https://formspree.io/f/xyzabcde.
 // While an ID is empty, that form falls back to opening the visitor's email app.
+// The same IDs are in the action="" of the forms on contact and news (EN + SL): visitors without
+// JavaScript post the form straight to Formspree. Change them there too.
 const FORMSPREE = {
   project: "xrpqqvjq",
   newsletter: "myewwaov",
@@ -46,7 +48,7 @@ if (promoOn) {
     o.textContent = `${o.dataset.name} (${LANG === "sl" ? "od" : "from"} ${fmt(o.dataset.promo ? Number(o.dataset.promo) : cut(Number(o.dataset.price)))}, ${badge})`;
   });
   const hero = document.querySelector(".packages, .plan-summary") && document.querySelector(".page-hero .container");
-  if (hero) {
+  if (hero && !hero.querySelector(".promo-note")) {
     const note = document.createElement("p");
     note.className = "promo-note";
     note.textContent = (() => {
@@ -59,8 +61,11 @@ if (promoOn) {
     hero.appendChild(note);
   }
 }
-// Home: the promo pill above the headline shows only while the offer runs
-if (promoOn) document.querySelectorAll(".promo-kicker").forEach((el) => (el.hidden = false));
+// While an offer runs, its pill above the home headline and the note under page titles are already
+// in the HTML, so nothing moves while the page loads (no layout shift). When the offer is switched
+// off or is over, they are removed here; take them out of the HTML too (see docs/DEVELOPMENT.md).
+document.querySelectorAll(".promo-kicker").forEach((el) => (el.hidden = !promoOn));
+if (!promoOn) document.querySelectorAll(".promo-note").forEach((el) => el.remove());
 
 const T = {
   en: {
@@ -337,6 +342,7 @@ galleries.forEach((list) => {
   };
   list.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", update);
+  window.addEventListener("load", update); // widths can still change until styles and fonts are in
   update();
 
   const imgs = [...list.querySelectorAll("img")];
@@ -384,7 +390,8 @@ function buildLightbox() {
     img.style.animation = "none";
     img.offsetHeight; // restart the fade for each picture
     img.style.animation = "";
-    img.src = src.currentSrc || src.src;
+    // The gallery shows small WebP copies; the lightbox opens the full-size original
+    img.src = src.dataset.full || src.currentSrc || src.src;
     img.alt = src.alt;
     box.querySelector(".lightbox-caption").textContent = src.alt;
     box.querySelector(".lightbox-count").textContent = `${state.index + 1} / ${state.imgs.length}`;

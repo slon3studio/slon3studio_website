@@ -67,7 +67,9 @@ footer column titles `rgba(255,255,255,.45)`, dividers `rgba(255,255,255,.1)`.
 | Stat number | Archivo | 51 → 35 px | 700 | −0.045em, tabular numerals | 1 |
 | Mono details | `ui-monospace, "SF Mono", Menlo, Consolas` (`--mono`) | 11–12.5 px | 600 | 0.02–0.14em | step numbers, footer titles, promo kicker, lang switch |
 
-Fonts load from Google Fonts: Archivo 600/700/800/900, Inter 400/500/600/700, `display=swap`.
+Fonts are self-hosted variable WOFF2 files (`assets/fonts/`): Archivo 500–900 and Inter 400–700,
+Latin + Latin Extended, `font-display: swap`, with metric-matched Arial fallbacks so nothing
+jumps when they load. In-between weights (550, 650, 750) now render as set.
 `h1–h3` use `text-wrap: balance`.
 
 ### 4. Spacing and layout

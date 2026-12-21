@@ -20,7 +20,7 @@ requests.
     links and `email-decode.min.js` injected. It decodes correctly (checked in Chromium and WebKit).
   - The old README text and older notes still say "GitHub Pages"; that is outdated.
 - **Third parties** (all allowed in each page's CSP `<meta>`):
-  - Google Fonts (Archivo, Inter), CSS from `fonts.googleapis.com`, files from `fonts.gstatic.com`.
+  - Fonts are self-hosted since 21 Dec 2026 (`assets/fonts/`, no Google origins in the CSP any more).
   - **Formspree** for the quote form (`xrpqqvjq`) and newsletter (`myewwaov`); empty id → `mailto:`.
   - **GoatCounter** (`slon3studio.goatcounter.com`, `count.v5.js` with SRI): cookie-free stats,
     events `quote-sent-<package>` and `newsletter-signup`.
@@ -54,7 +54,7 @@ Every page repeats the same skeleton (there are no includes):
 
 ```
 <head>  CSP meta · referrer · title · description · canonical · hreflang · OG/Twitter · icons
-        Google Fonts · style.css?v=N · (home: JSON-LD Organization + WebSite)
+        font preloads · style.css?v=N · (home: JSON-LD Organization + WebSite)
 <body>  header.site-header > .brand + button.nav-toggle + nav.site-nav (7 links + CTA + lang)
         main > section.page-hero / section.section …
         footer.site-footer (brand, 3 columns, wordmark)

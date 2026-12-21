@@ -1,7 +1,9 @@
 // Every page in sitemap.xml loads cleanly: right status, language, one h1, no JS errors,
 // no broken images or local assets, and no sideways scrolling.
 import { test, expect } from "@playwright/test";
-import { brokenImages, guardNetwork, horizontalOverflow, htmlFiles, scrollThrough, sitemapPaths, watchPage } from "../helpers/site";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { brokenImages, guardNetwork, horizontalOverflow, htmlFiles, ROOT, scrollThrough, sitemapPaths, watchPage } from "../helpers/site";
 
 const paths = sitemapPaths();
 
@@ -38,6 +40,17 @@ test("unknown URL serves the branded 404 page with status 404", async ({ page, c
   expect(res?.status()).toBe(404);
   await expect(page.locator("h1")).toBeVisible();
   await expect(page.locator('a[href="/"]').first()).toBeVisible();
+});
+
+// Guard for business details (s.p. name, address, registration and tax number): if they are drafted
+// as [[SP_…]] placeholders, this fails until the real details replace them, so they are never
+// published by mistake.
+test("no [[SP_…]] placeholders are left in any page", async () => {
+  test.skip(test.info().project.name !== "chromium-desktop", "file check, run once");
+  const left = htmlFiles()
+    .filter((f) => /\[\[SP_[A-Z]+\]\]/.test(readFileSync(join(ROOT, f.file), "utf8")))
+    .map((f) => f.file);
+  expect(left, "pages that still contain [[SP_…]] placeholders").toEqual([]);
 });
 
 test("every real page is listed in sitemap.xml, and no redirect stub is", async () => {

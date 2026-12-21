@@ -24,7 +24,7 @@ export default defineConfig({
     baseURL: BASE,
     trace: "off",
     screenshot: "only-on-failure",
-    // The site uses Google Fonts; keep tests deterministic in a fixed locale/timezone.
+    // Keep tests deterministic in a fixed locale/timezone.
     locale: "en-GB",
     timezoneId: "Europe/Ljubljana",
     // tests/server.mjs uses a local self-signed certificate

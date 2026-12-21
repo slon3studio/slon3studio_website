@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://slon3studio.goatcounter.com; media-src 'self'; connect-src 'self' https://formspree.io https://itunes.apple.com https://slon3studio.goatcounter.com; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://slon3studio.goatcounter.com; media-src 'self'; connect-src 'self' https://formspree.io https://itunes.apple.com https://slon3studio.goatcounter.com; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Kako je nastal Mouse Controller | slon3studio</title>
   <meta name="description" content="Mouse Controller se je začel s preprosto željo: upravljati Mac s kavča, med predstavitvijo ali na televiziji, brez nakupa dodatne opreme." />
@@ -23,10 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="../../../assets/logo.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../../../assets/logo-32.png" />
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../../../style.css?v=45" />
+  <link rel="preload" href="../../../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../style.css?v=46" />
 </head>
 <body>
   <header class="site-header">
@@ -123,13 +122,13 @@
         <div class="footer-col"><h3>Kontakt</h3><ul><li><a href="mailto:slon3studio@gmail.com">slon3studio@gmail.com</a></li><li><a href="https://www.instagram.com/slon3studio/" rel="me">Instagram</a></li><li><a href="https://github.com/slon3studio" rel="me">GitHub</a></li><li><a href="../../../" hreflang="en" lang="en">English</a></li></ul></div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> slon3studio</span>
+        <p class="footer-legal"><span>&copy; <span id="year">2026</span> slon3studio</span><a href="../../../sl/privacy">Varstvo osebnih podatkov</a></p>
         <span class="footer-word" aria-hidden="true">slon3studio</span>
       </div>
     </div>
   </footer>
 
-  <script src="../../../script.js?v=41"></script>
+  <script src="../../../script.js?v=42"></script>
   <script data-goatcounter="https://slon3studio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

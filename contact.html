@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://slon3studio.goatcounter.com; media-src 'self'; connect-src 'self' https://formspree.io https://itunes.apple.com https://slon3studio.goatcounter.com; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https://slon3studio.goatcounter.com; media-src 'self'; connect-src 'self' https://formspree.io https://itunes.apple.com https://slon3studio.goatcounter.com; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; base-uri 'self'; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Contact | slon3studio</title>
-  <meta name="description" content="Contact slon3studio or start a new app project." />
+  <title>Contact and free quote for a website or app | slon3studio</title>
+  <meta name="description" content="Ask for a free quote for a website or mobile app. Describe your idea in a few sentences and we reply by email with questions and a first estimate." />
   <link rel="canonical" href="https://slon3studio.si/contact" />
   <link rel="alternate" hreflang="en" href="https://slon3studio.si/contact" />
   <link rel="alternate" hreflang="sl" href="https://slon3studio.si/sl/contact" />
   <link rel="alternate" hreflang="x-default" href="https://slon3studio.si/contact" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="slon3studio" />
-  <meta property="og:title" content="Contact | slon3studio" />
-  <meta property="og:description" content="Contact slon3studio or start a new app project." />
+  <meta property="og:title" content="Contact and free quote for a website or app | slon3studio" />
+  <meta property="og:description" content="Ask for a free quote for a website or mobile app. Describe your idea in a few sentences and we reply by email with questions and a first estimate." />
   <meta property="og:url" content="https://slon3studio.si/contact" />
   <meta property="og:image" content="https://slon3studio.si/assets/og-en.png" />
+  <meta property="og:locale" content="en_GB" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#faf9f5" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=45" />
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=46" />
 </head>
 <body>
   <header class="site-header">
@@ -67,7 +67,7 @@
             <ol class="quote-steps"><li><strong>Send the request.</strong> Tell us what you need. A short description is enough.</li><li><strong>We reply by email.</strong> With a few questions and a first estimate.</li><li><strong>You get a written quote.</strong> A fixed price and timeline before any work starts.</li></ol>
             <p><a href="services">Compare packages and prices &rarr;</a></p>
           </div>
-          <form class="form project-form">
+          <form class="form project-form" action="https://formspree.io/f/xrpqqvjq" method="post">
             <div class="row">
               <label>Your name
                 <input name="name" type="text" required autocomplete="name" enterkeyhint="next" />
@@ -131,7 +131,8 @@
             </label>
             <label class="hp" aria-hidden="true">Leave this empty <input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label>
             <button class="btn btn-primary" type="submit">Ask for a quote &rarr;</button>
-            <p class="form-note">This opens your email app with your message ready to send.</p>
+            <p class="form-note">Your request comes straight to our inbox. We'll reply by email.</p>
+            <p class="form-note form-privacy">We use your details only to reply to your request. <a href="privacy">Privacy policy</a></p>
             <p class="form-status" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -152,13 +153,13 @@
         <div class="footer-col"><h3>Contact</h3><ul><li><a href="mailto:slon3studio@gmail.com">slon3studio@gmail.com</a></li><li><a href="https://www.instagram.com/slon3studio/" rel="me">Instagram</a></li><li><a href="https://github.com/slon3studio" rel="me">GitHub</a></li><li><a href="sl/" hreflang="sl" lang="sl">Slovenščina</a></li></ul></div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; <span id="year">2026</span> slon3studio</span>
+        <p class="footer-legal"><span>&copy; <span id="year">2026</span> slon3studio</span><a href="privacy">Privacy policy</a></p>
         <span class="footer-word" aria-hidden="true">slon3studio</span>
       </div>
     </div>
   </footer>
 
-  <script src="script.js?v=41"></script>
+  <script src="script.js?v=42"></script>
   <script data-goatcounter="https://slon3studio.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
 </body>
 </html>

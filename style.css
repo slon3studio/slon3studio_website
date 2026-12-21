@@ -29,9 +29,87 @@
   --shadow-lg: 0 2px 4px rgba(17, 17, 19, 0.04), 0 40px 80px -28px rgba(17, 17, 19, 0.32);
   --max: 1240px;
   --header-h: 72px;
-  --display: "Archivo", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Archivo", "Archivo Fallback", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Self-hosted web fonts (SIL Open Font License, see assets/fonts/LICENSE.md): variable Archivo
+   (500–900) and Inter (400–700), Latin + Latin Extended (č, š, ž) subsets from Google Fonts.
+   The two Latin files are preloaded on every page; the Extended files load only when a page
+   uses those letters. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("assets/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Metric-matched fallbacks: until Archivo and Inter have loaded, text is set in Arial scaled to
+   the same width and line metrics, so headings wrap the same way and nothing jumps when the real
+   fonts swap in (PERF-03: the home headline used to gain a line on phones). Ratios measured
+   in Chromium against Arial; re-measure if the fonts change. The unicode-range keeps symbols the
+   web fonts don't have (arrows, stars) on the system font, as before. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 500 900;
+  size-adjust: 98.2%;
+  ascent-override: 89.6%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 450;
+  size-adjust: 106.2%;
+  ascent-override: 91.3%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 451 900;
+  size-adjust: 101.6%;
+  ascent-override: 95.4%;
+  descent-override: 23.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-024F, U+2000-206F, U+20AC;
 }
 
 *,
@@ -101,6 +179,22 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* Links inside running text are underlined, so they are not told apart by colour alone
+   (WCAG 1.4.1, A11Y-01). A quiet underline that turns solid on hover. */
+main p a:not(.btn):not(.card-link):not(.contact-chip),
+main li a:not([class]),
+.doc a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(10, 91, 214, 0.35);
+}
+
+main p a:not(.btn):not(.card-link):not(.contact-chip):hover,
+main li a:not([class]):hover,
+.doc a:hover {
+  text-decoration-color: currentColor;
 }
 
 h1,
@@ -2773,6 +2867,28 @@ button[aria-busy="true"] {
   align-items: stretch;
 }
 
+/* Cards side by side share their rows (title, price, who it's for, list, button), so prices and
+   buttons line up across the row even when one title wraps or carries the "Most popular" tag.
+   The promo badge is absolutely positioned and takes no row. */
+@supports (grid-template-rows: subgrid) {
+  .packages:not(.app-plans) > .package {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    align-content: start;
+  }
+
+  .packages:not(.app-plans) > .package > .package-top {
+    align-content: flex-start;
+  }
+
+  .packages:not(.app-plans) > .package > .package-price,
+  .packages:not(.app-plans) > .package > .btn {
+    align-self: end;
+  }
+}
+
 .package-top {
   display: flex;
   flex-wrap: wrap;
@@ -3181,8 +3297,8 @@ body::before {
 /* Labels: a short rule and quiet small caps instead of a yellow chip */
 .eyebrow {
   gap: 12px;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   color: var(--muted);
   font-weight: 650;
 }
@@ -3206,10 +3322,12 @@ body::before {
   letter-spacing: 0.04em;
 }
 
-/* Headings: tighter and more confident */
+/* Headings: tighter and more confident. The tight tracking also narrows the spaces, so they get a
+   little back: words stay apart ("build for you", not "buildforyou") without losing the dense look. */
 h1,
 h2 {
   letter-spacing: -0.04em;
+  word-spacing: 0.05em;
 }
 
 .section-head h2,
@@ -3406,9 +3524,53 @@ a.app-card:hover,
   pointer-events: none;
 }
 
-.site-footer .footer-bottom > span:first-child {
+/* Copyright, business details (required by law) and the privacy link, as one quiet line */
+.footer-legal {
   position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+  max-width: 820px;
+  margin: 0;
   padding-bottom: 6px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.footer-legal > * + *::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 10px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.footer-legal a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.3);
+  text-underline-offset: 3px;
+}
+
+.footer-legal a:hover {
+  color: var(--yellow);
+  text-decoration-color: currentColor;
+}
+
+/* Phones: one detail per line, no separators at the start of wrapped lines */
+@media (max-width: 620px) {
+  .footer-legal {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .footer-legal > * + *::before {
+    display: none;
+  }
+
+  .footer-legal a {
+    margin-top: 6px;
+  }
 }
 
 @media (max-width: 960px) {
@@ -3500,6 +3662,19 @@ h3 {
   letter-spacing: 0.02em;
   color: var(--text-2);
   gap: 12px;
+}
+
+/* On narrow screens the line wraps: keep the arrow right after the text, not stranded at the edge */
+@media (max-width: 620px) {
+  .hero-kicker {
+    display: block;
+    width: fit-content;
+    line-height: 1.7;
+  }
+
+  .hero-kicker b {
+    margin-right: 8px;
+  }
 }
 
 .hero-kicker:hover {
@@ -3897,9 +4072,16 @@ h3 {
 /* Phones: centred logo in the hero, and the faint footer wordmark no longer sits over the copyright */
 @media (max-width: 860px) {
   .hero .logo-stage {
-    width: min(340px, 86%);
+    width: min(300px, 72%);
     margin-right: auto;
     margin-left: auto;
+  }
+}
+
+/* Phones: a smaller mark, so the numbers below the hero come into view sooner */
+@media (max-width: 620px) {
+  .hero .logo-stage {
+    width: min(230px, 62%);
   }
 }
 
