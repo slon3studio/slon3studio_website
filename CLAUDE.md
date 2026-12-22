@@ -19,7 +19,7 @@ Deeper docs live in `docs/` (start with `docs/ARCHITECTURE.md` and `docs/DESIGN_
 - **Every page change is made in both languages**: English at `/…`, Slovenian twin at `/sl/…`.
   Support / Privacy / Terms pages are English only (by design).
 - **Preserve the brand**: yellow `#fdd303`, ink `#111113`, blue elephant gradient, Archivo + Inter,
-  the "3 + elephant" logo. No new colours, fonts or visual styles without approval.
+  the "3 + elephant" logo, white canvas (since the Dec 2026 redesign). No new colours, fonts or visual styles without approval.
 - **Don't change production HTML/CSS/JS/images without the owner's approval** for that change.
 - Owner communicates in **Slovenian**; write code comments and technical docs in **English**.
 
@@ -32,7 +32,7 @@ Deeper docs live in `docs/` (start with `docs/ARCHITECTURE.md` and `docs/DESIGN_
 | `projects/index.html`, `projects/<App>/{index,story,SupportPage,PrivacyPolicy[,TermsOfUse]}.html` | Portfolio + app pages |
 | `sl/…` | Slovenian twin of every page above (no SL Support/Privacy/Terms) |
 | `pages/…`, `apps/…`, `sl/pages/…`, `sl/apps/…` | **Redirect stubs** (meta refresh + `assets/redirect.js`). Keep. |
-| `style.css` | All styles (~4.1k lines, layered; see `docs/TECHNICAL_DEBT.md`) |
+| `style.css` | All styles (~3.4k lines, one block per component, no override layers; see `docs/DESIGN_SYSTEM.md`) |
 | `script.js` | All behaviour: promo, forms, menu, reveal, gallery/lightbox, filters, finder, ratings |
 | `assets/` | Logos (SVG), app icons, `promo/<App>/N.jpg` screenshots, `video/`, OG images |
 | `sitemap.xml`, `robots.txt`, `CNAME`, `favicon.ico` | Keep `CNAME`. Regenerate sitemap when pages change. |
