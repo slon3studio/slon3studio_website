@@ -1,6 +1,6 @@
 # Design system
 
-The December 2026 redesign (`style.css?v=48`). `style.css` is one file in one order: tokens, base,
+The December 2026 redesign (`style.css?v=49`). `style.css` is one file in one order: tokens, base,
 header, buttons, then one block per component in the order they appear on the pages, then motion
 and utilities. There are no override layers at the end: change a component where it is defined.
 The previous design (v47) is in git history.
