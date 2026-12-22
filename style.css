@@ -1987,6 +1987,11 @@ body.no-scroll {
   margin-top: 22px;
 }
 
+/* A second row under the store badges, e.g. the web app button */
+.app-actions-row {
+  flex-basis: 100%;
+}
+
 .store-badge {
   display: inline-flex;
   align-items: center;
