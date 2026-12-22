@@ -100,7 +100,7 @@ right. `.app-plans` (5 plans) turns into a price list (name | price, members | y
 
 **FAQ** `details` rows with a plus that turns into a minus.
 
-**App cards** (projects) bordered 28 px radius cards, status pill top right, hover border + shadow.
+**App cards** (projects) bordered 28 px radius cards, hover border + shadow. Top right: `.store-marks`, a stacked list of dark marks with the store logo (App Store, Mac App Store, Google Play), in `projects/index.html` and the SL twin.
 
 **Forms** fields 50 px, radius 12, blue focus border with a soft halo; chips are pills; the quote
 form sits in a white panel with a soft shadow.
@@ -124,7 +124,7 @@ the bottom edge.
 
 | File | Use |
 |---|---|
-| `assets/logo.svg` | Square logo on yellow: header brand (38 px, 34 px on phones), favicon |
+| `assets/logo.svg` | Square logo on yellow: header brand (38 px, 34 px on phones, corners rounded 22.5 % like an app icon), favicon |
 | `assets/logo-mark.svg` | Transparent mark, dark 3: home hero and About |
 | `assets/logo-mark-light.svg` | Transparent mark, white 3: footer |
 | `assets/logo-32.png`, `apple-touch-icon.png`, `/favicon.ico` | Icons |

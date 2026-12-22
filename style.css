@@ -350,6 +350,7 @@ b {
 .brand img {
   width: 38px;
   height: 38px;
+  border-radius: 22.5%; /* the logo as an app icon: rounded like the apps it sits next to */
 }
 
 .site-nav {
@@ -1801,10 +1802,38 @@ a.app-card:hover {
   box-shadow: var(--shadow);
 }
 
-.app-card .status-pill {
+/* Where to get it: dark marks with the store's logo, stacked in the top right corner */
+.store-marks {
   position: absolute;
   top: 28px;
   right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store-marks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #fff;
+  font: 600 0.8125rem/1.2 var(--sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.store-marks svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
 }
 
 .app-card .app-icon {
@@ -1888,7 +1917,7 @@ a.app-card:hover {
     border-radius: var(--r);
   }
 
-  .app-card .status-pill {
+  .store-marks {
     top: 24px;
     right: 20px;
   }
