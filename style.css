@@ -1,4 +1,4 @@
-/* slon3studio: shared styles for every page (redesign, December 2026, v53)
+/* slon3studio: shared styles for every page (redesign, December 2026, v55: night canvas, blue glow, floating bar)
 
    One system, top to bottom: tokens, base, layout, header, buttons, then one block per component
    in the order they appear on the pages, then utilities. No override layers: change a component
@@ -10,21 +10,30 @@
 
 :root {
   /* Colour */
-  --paper: #ffffff;
-  --stone: #f4f4f2;
-  --stone-2: #ebebe8;
-  --ink: #111113;
-  --ink-2: #1c1c20;
-  --ink-hover: #2b2b31;
-  --text: #111113;
-  --text-2: #3b3b41;
-  --muted: #5c5c64;
-  --hair: rgba(17, 17, 19, 0.09);
-  --hair-strong: rgba(17, 17, 19, 0.17);
+  /* v55: a night canvas. "paper" is the page, "stone" a raised panel, "ink" the strongest
+     foreground (near white). Brand ink #111113 lives on as --night-2 for the darkest surfaces. */
+  --paper: #08090d;
+  --stone: #12141a;
+  --stone-2: #1a1d25;
+  --night-2: #111113;
+  --ink: #f5f6f8;
+  --ink-2: #ffffff;
+  --ink-hover: #dfe4ec;
+  --text: #f5f6f8;
+  --text-2: rgba(245, 246, 248, 0.78);
+  --muted: rgba(245, 246, 248, 0.6);
+  --hair: rgba(255, 255, 255, 0.09);
+  --hair-strong: rgba(255, 255, 255, 0.18);
   --blue: #0a5bd6; /* the accent: the elephant's blue (black and blue since v53) */
   --blue-deep: #0848ab;
   --blue-bright: #4aa3ff; /* the same blue for marks and text on ink */
-  --blue-soft: rgba(10, 91, 214, 0.08);
+  --blue-soft: rgba(74, 163, 255, 0.12);
+  --sky: #00adfe; /* the top of the elephant */
+  /* The blue field: the elephant's gradient as a lit surface, used for the page top and the
+     few moments that matter (featured package, finder answer, closing band) */
+  --field: radial-gradient(90% 70% at 85% 0%, rgba(0, 173, 254, 0.5), transparent 62%),
+    linear-gradient(160deg, #007ae4 0%, #0047ca 52%, #00339a 100%); /* the logo's own stops */
+  --dots: radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.3px);
   --green: #1d9a54;
   --red: #d92d4b;
   --on-dark: #ffffff;
@@ -37,13 +46,14 @@
   --r-sm: 12px;
   --r: 20px;
   --r-lg: 28px;
-  --shadow: 0 1px 2px rgba(17, 17, 19, 0.04), 0 18px 40px -22px rgba(17, 17, 19, 0.28);
-  --shadow-lg: 0 2px 4px rgba(17, 17, 19, 0.05), 0 40px 80px -32px rgba(17, 17, 19, 0.4);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 40px 90px -30px rgba(0, 0, 0, 0.85);
 
   /* Layout */
   --max: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --header-h: 72px;
+  --header-h: 64px;
+  --header-gap: 12px;
   --section: clamp(48px, 6.5vw, 96px); /* each side, so two sections sit 96–192 px apart */
 
   /* Type */
@@ -144,12 +154,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--header-h) + var(--header-gap) + 16px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--paper);
   color: var(--text);
@@ -157,6 +168,23 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Every page opens under the elephant's light: a blue glow from the top right over a dot grid,
+   fading into the night canvas. Fixed size, so long and short pages share the same top. */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 1000px;
+  background:
+    radial-gradient(48% 62% at 84% 0%, rgba(0, 173, 254, 0.34), transparent 70%),
+    radial-gradient(80% 85% at 70% -10%, rgba(0, 71, 202, 0.62), transparent 72%),
+    var(--dots) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(#000 35%, transparent);
+  mask: linear-gradient(#000 35%, transparent);
+  pointer-events: none;
 }
 
 body.no-scroll,
@@ -214,7 +242,7 @@ img {
 }
 
 a {
-  color: var(--blue);
+  color: var(--blue-bright);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -230,12 +258,12 @@ b {
 }
 
 ::selection {
-  background: rgba(10, 91, 214, 0.18);
+  background: rgba(74, 163, 255, 0.35);
   color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--blue-bright);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -264,23 +292,23 @@ b {
   color: inherit; /* the elephant's blue lives in the logo now, not in headlines */
 }
 
-/* A small blue tile before a label */
+/* A short blue rule before a label */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font: 600 0.9375rem/1.3 var(--sans);
+  gap: 12px;
+  margin-bottom: 20px;
+  font: 500 0.9375rem/1.3 var(--sans);
   color: var(--text-2);
 }
 
 .eyebrow::before {
   content: "";
   flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--blue);
+  width: 28px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--blue-bright);
 }
 
 .section-head {
@@ -288,11 +316,24 @@ b {
   margin-bottom: clamp(40px, 5.5vw, 72px);
 }
 
+/* Display headings: heavy, upper case and tight, the voice of the whole site */
+.hero h1,
+.page-hero h1,
+.section-head h2,
+.faq-head h2,
+.cta-band h2 {
+  overflow-wrap: break-word; /* last resort for a long word on a very narrow screen */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
 .section-head h2,
 .proj-text h2,
 .faq-head h2 {
   margin-bottom: 16px;
-  font-size: clamp(2.25rem, 1.3rem + 3.3vw, 3.75rem);
+  font-size: clamp(2.25rem, 1.1rem + 4vw, 4.25rem);
 }
 
 .section-head p {
@@ -337,24 +378,21 @@ b {
   top: 0.5em;
   width: 10px;
   height: 5.5px;
-  border-left: 2px solid var(--blue);
-  border-bottom: 2px solid var(--blue);
+  border-left: 2px solid var(--blue-bright);
+  border-bottom: 2px solid var(--blue-bright);
   transform: rotate(-45deg);
 }
 
 /* ---------- Header ---------- */
 
+/* A floating bar: dark glass with a light rim, held off the edges so it reads as one object
+   above the page */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  padding-top: env(safe-area-inset-top);
-  /* Ink bar: it stands apart from the white page and matches the closing band and footer */
-  background: rgba(17, 17, 19, 0.94);
-  -webkit-backdrop-filter: saturate(160%) blur(16px);
-  backdrop-filter: saturate(160%) blur(16px);
-  border-bottom: 1px solid var(--on-dark-hair);
-  box-shadow: 0 10px 30px -18px rgba(17, 17, 19, 0.45);
+  padding-top: calc(var(--header-gap) + env(safe-area-inset-top));
+  pointer-events: none;
 }
 
 .header-content {
@@ -362,7 +400,16 @@ b {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  width: min(calc(100% - 2 * max(var(--gutter) - 14px, 10px)), calc(var(--max) + 28px));
   height: var(--header-h);
+  padding-inline: 16px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 18px;
+  background: rgba(14, 16, 22, 0.72);
+  -webkit-backdrop-filter: saturate(170%) blur(18px);
+  backdrop-filter: saturate(170%) blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+  pointer-events: auto;
 }
 
 .brand {
@@ -433,7 +480,7 @@ b {
 
 .site-nav .nav-cta:hover {
   background: var(--blue-deep);
-  color: var(--ink);
+  color: #fff;
 }
 
 .site-nav .lang-switch {
@@ -497,17 +544,20 @@ b {
   /* A full-height sheet under the header with large, easy-to-tap links */
   .site-nav {
     position: fixed;
-    top: calc(var(--header-h) + env(safe-area-inset-top));
-    left: 0;
-    right: 0;
-    height: calc(100dvh - var(--header-h) - env(safe-area-inset-top));
+    top: calc(var(--header-h) + 2 * var(--header-gap) + env(safe-area-inset-top));
+    left: max(var(--gutter) - 14px, 10px);
+    right: max(var(--gutter) - 14px, 10px);
+    max-height: calc(100dvh - var(--header-h) - 3 * var(--header-gap) - env(safe-area-inset-top));
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 12px var(--gutter) calc(32px + env(safe-area-inset-bottom));
+    padding: 8px 20px calc(22px + env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: var(--paper);
+    background: var(--stone);
     display: none;
   }
 
@@ -520,8 +570,9 @@ b {
     padding: 16px 0;
     border-radius: 0;
     border-bottom: 1px solid var(--hair);
-    font: 700 1.55rem/1.15 var(--display);
-    letter-spacing: -0.025em;
+    font: 900 1.6rem/1.1 var(--display);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
     color: var(--ink);
   }
 
@@ -529,10 +580,11 @@ b {
   .site-nav a[aria-current="page"] {
     color: var(--ink);
     background: transparent;
+    font-weight: 900;
   }
 
   .site-nav a:focus-visible {
-    outline-color: var(--ink);
+    outline-color: var(--blue-bright);
   }
 
   .site-nav a[aria-current="page"]::after {
@@ -553,6 +605,7 @@ b {
     border-radius: var(--r-sm);
     font: 650 1.0625rem/1.2 var(--sans);
     letter-spacing: 0;
+    text-transform: none;
     text-align: center;
   }
 
@@ -577,7 +630,8 @@ b {
 
 @media (max-width: 720px) {
   :root {
-    --header-h: 64px;
+    --header-h: 58px;
+    --header-gap: 8px;
   }
 
   .brand img {
@@ -610,7 +664,7 @@ b {
 
 .btn-primary {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .btn-primary:hover {
@@ -625,7 +679,7 @@ b {
 
 .btn-ghost:hover {
   background: var(--stone);
-  border-color: rgba(17, 17, 19, 0.28);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
 .btn-accent {
@@ -680,23 +734,22 @@ button[aria-busy="true"] {
 /* ---------- Home hero ---------- */
 
 .hero {
-  padding: clamp(40px, 7vw, 104px) 0 clamp(16px, 3vw, 48px);
+  padding: clamp(56px, 9vw, 136px) 0 clamp(24px, 4vw, 64px);
   overflow: hidden;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
+  gap: clamp(24px, 4vw, 64px);
   align-items: center;
 }
 
 .hero h1 {
-  max-width: 11ch;
-  margin: 24px 0 26px;
-  font-size: clamp(2.75rem, 1.1rem + 5.7vw, 6.25rem);
-  line-height: 0.95;
-  letter-spacing: -0.042em;
+  max-width: 12ch;
+  margin: 28px 0 30px;
+  font-size: clamp(2rem, 0.45rem + 7.6vw, 6.5rem); /* "BUSINESSES." still fits at 320 px */
+  line-height: 0.9;
 }
 
 .hero .lead {
@@ -723,16 +776,22 @@ button[aria-busy="true"] {
   transition: border-color 0.2s, background-color 0.2s;
 }
 
+.hero-kicker {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 .hero-kicker:hover {
-  background: var(--stone);
-  border-color: rgba(17, 17, 19, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .hero-kicker b {
   flex: none;
   padding: 3px 10px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--blue);
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -791,15 +850,50 @@ button[aria-busy="true"] {
   max-width: 500px;
 }
 
-/* The one orchestrated moment: the elephant settles in as the page opens */
+/* The home hero's mark: large, lit from behind by the page glow */
 .hero .logo-stage img {
-  animation: mark-in 0.9s var(--ease) 0.08s both;
+  max-width: 420px;
+  filter: drop-shadow(0 30px 60px rgba(0, 71, 202, 0.55));
+}
+
+/* The one orchestrated moment: the page opens line by line and the elephant settles in last */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * {
+    animation: rise-in 0.8s var(--ease) both;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.32s;
+  }
+
+  .hero .logo-stage img {
+    animation: mark-in 1.1s var(--ease) 0.18s both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
 }
 
 @keyframes mark-in {
   from {
     opacity: 0;
-    transform: translateY(28px) rotate(-4deg) scale(0.96);
+    transform: translateY(40px) rotate(-6deg) scale(0.92);
   }
   to {
     opacity: 1;
@@ -818,7 +912,7 @@ button[aria-busy="true"] {
   }
 
   .hero .logo-stage img {
-    width: 150px;
+    width: 132px;
   }
 
   .hero h1 {
@@ -1204,7 +1298,7 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured {
-  background: var(--ink);
+  background: var(--field);
   color: var(--on-dark);
 }
 
@@ -1213,7 +1307,7 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .package-price {
-  color: var(--blue-bright);
+  color: #fff;
 }
 
 .package.is-featured .package-best,
@@ -1224,16 +1318,21 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .post-points li::before {
-  border-color: var(--blue-bright);
+  border-color: #fff;
 }
 
-.package.is-featured .btn-primary {
-  background: var(--blue);
-  color: #fff;
+/* On a blue field the one button is white */
+.package.is-featured .btn-primary,
+.finder-result .btn-accent,
+.cta-band .btn-accent {
+  background: #fff;
+  color: #0047ca;
 }
 
-.package.is-featured .btn-primary:hover {
-  background: var(--blue-deep);
+.package.is-featured .btn-primary:hover,
+.finder-result .btn-accent:hover,
+.cta-band .btn-accent:hover {
+  background: #e6efff;
 }
 
 .status-pill {
@@ -1257,7 +1356,7 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .status-pill {
-  background: var(--blue);
+  background: rgba(255, 255, 255, 0.18);
   color: #fff;
 }
 
@@ -1273,14 +1372,14 @@ button[aria-busy="true"] {
   padding: 4px 8px;
   border-radius: var(--r-xs);
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
   font: 700 0.8125rem/1.2 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 
 .package.is-featured .promo-badge {
-  background: var(--blue);
-  color: #fff;
+  background: #fff;
+  color: #0047ca;
 }
 
 @media (max-width: 1080px) {
@@ -1471,13 +1570,13 @@ button[aria-busy="true"] {
 }
 
 .fq-opt:hover {
-  border-color: rgba(17, 17, 19, 0.36);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .fq-opt[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .finder-result {
@@ -1485,7 +1584,7 @@ button[aria-busy="true"] {
   flex-direction: column;
   justify-content: center;
   padding: clamp(28px, 4vw, 48px);
-  background: var(--ink);
+  background: var(--field);
   color: var(--on-dark);
 }
 
@@ -1503,7 +1602,7 @@ button[aria-busy="true"] {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: var(--blue);
+  background: #fff;
 }
 
 .fr h3 {
@@ -1518,7 +1617,7 @@ button[aria-busy="true"] {
   margin: 0 0 22px;
   font: 800 1.6rem/1.1 var(--display);
   letter-spacing: -0.03em;
-  color: var(--blue-bright);
+  color: #fff;
 }
 
 .fr-price .price-from,
@@ -1705,7 +1804,7 @@ button[aria-busy="true"] {
 
 .faq-head {
   position: sticky;
-  top: calc(var(--header-h) + 32px);
+  top: calc(var(--header-h) + var(--header-gap) + 32px);
 }
 
 .faq-head p {
@@ -1845,82 +1944,66 @@ button[aria-busy="true"] {
 }
 
 /* ---------- Closing call to action ----------
-   Dark, with the light logo mark (white 3, blue elephant) large beside the ask; the blue button
-   is the one bright thing in it. */
+   A blue field with a dot grid; the logo sits huge and faint behind the ask, cut by the edge. */
 
 .cta-band {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: center;
-  gap: 32px clamp(32px, 5vw, 72px);
-  padding: clamp(36px, 6vw, 80px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(48px, 8vw, 120px) clamp(28px, 6vw, 88px);
   border-radius: var(--r-lg);
-  background: var(--ink);
+  background: var(--dots) 0 0 / 22px 22px, var(--field);
 }
 
 .cta-band::after {
   content: "";
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  width: 100%;
-  max-width: 400px;
-  justify-self: end;
+  position: absolute;
+  z-index: -1;
+  right: -6%;
+  bottom: -18%;
+  width: min(62%, 640px);
   aspect-ratio: 600 / 474;
-  background: url("assets/logo-mark-light.svg") center / contain no-repeat;
-}
-
-.cta-band > div:first-child,
-.cta-band > .btn-row {
-  grid-column: 1;
-}
-
-.cta-band > div:first-child {
-  align-self: end;
-}
-
-.cta-band > .btn-row {
-  align-self: start;
+  background: rgba(255, 255, 255, 0.09);
+  -webkit-mask: url("assets/logo-mark-light.svg") center / contain no-repeat;
+  mask: url("assets/logo-mark-light.svg") center / contain no-repeat;
 }
 
 .cta-band h2 {
-  max-width: 14ch;
-  margin: 0 0 16px;
-  font-size: clamp(2.2rem, 1.2rem + 3.6vw, 4.25rem);
-  line-height: 0.98;
+  max-width: 13ch;
+  margin: 0 0 20px;
+  font-size: clamp(2.5rem, 1.1rem + 5.2vw, 5.75rem);
+  line-height: 0.92;
   color: #fff;
 }
 
 .cta-band p {
-  max-width: 46ch;
+  max-width: 44ch;
   margin: 0;
   font-size: 1.125rem;
-  color: var(--on-dark-2);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cta-band .btn-row {
+  margin-top: 36px;
+}
+
+.cta-band .btn-ghost-light {
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 .cta-band :focus-visible {
-  outline-color: var(--blue-bright);
+  outline-color: #fff;
 }
 
 @media (max-width: 720px) {
   .cta-band {
-    grid-template-columns: 1fr;
-    gap: 24px;
     border-radius: var(--r);
   }
 
   .cta-band::after {
-    grid-column: 1;
-    grid-row: 1;
-    width: 132px;
-    justify-self: start;
-  }
-
-  .cta-band > div:first-child {
-    grid-row: 2;
-  }
-
-  .cta-band > .btn-row {
-    grid-row: 3;
+    width: 90%;
+    right: -30%;
+    bottom: -8%;
   }
 }
 
@@ -1933,7 +2016,7 @@ button[aria-busy="true"] {
 .page-hero h1 {
   max-width: 17ch;
   margin: 0 0 22px;
-  font-size: clamp(2.5rem, 1.25rem + 4.6vw, 5rem);
+  font-size: clamp(2.05rem, 0.6rem + 7.2vw, 5rem);
 }
 
 .page-hero p {
@@ -2045,7 +2128,7 @@ button[aria-busy="true"] {
 
 .plan-summary {
   position: sticky;
-  top: calc(var(--header-h) + 24px);
+  top: calc(var(--header-h) + var(--header-gap) + 24px);
   padding: 30px 28px 26px;
   border: 1px solid var(--hair);
   border-radius: var(--r-lg);
@@ -2176,13 +2259,13 @@ button[aria-busy="true"] {
 }
 
 .filter-chip:hover {
-  border-color: rgba(17, 17, 19, 0.36);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .filter-chip[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .filter-empty {
@@ -2252,8 +2335,9 @@ button[aria-busy="true"] {
 .store-marks li {
   display: inline-flex;
   border-radius: 9px;
-  background: var(--ink);
-  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--hair-strong);
+  background: var(--stone-2);
+  color: var(--ink);
   font: 600 0.8125rem/1.2 var(--sans);
   letter-spacing: -0.005em;
   white-space: nowrap;
@@ -2569,14 +2653,17 @@ button[aria-busy="true"] {
   height: 56px;
   padding: 0 22px 0 16px;
   border-radius: var(--r-sm);
-  background: var(--ink);
+  /* black like the stores' own badges, with a light rim so it holds on the night canvas */
+  background: #000;
   color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
   text-decoration: none;
   transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 .store-badge:hover {
-  background: var(--ink-hover);
+  background: #15171d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
 }
 
 .store-badge span {
@@ -2608,9 +2695,9 @@ button[aria-busy="true"] {
 
 /* The web app is the alternative to the stores: same size, outlined */
 .app-actions-row .store-badge {
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hair-strong);
 }
 
 .app-actions-row .store-badge:hover {
@@ -3004,7 +3091,7 @@ button[aria-busy="true"] {
 
 .gallery-btn:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 @media (hover: none) {
@@ -3161,7 +3248,7 @@ button[aria-busy="true"] {
   width: min(100%, 320px);
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  border: 6px solid var(--ink);
+  border: 6px solid var(--stone-2);
   border-radius: 34px;
   background: #000;
   box-shadow: var(--shadow-lg);
@@ -3220,7 +3307,7 @@ button[aria-busy="true"] {
 
 .stars::before {
   content: "\2605\2605\2605\2605\2605";
-  background: linear-gradient(90deg, #f2b705 calc(var(--rating) / 5 * 100%), rgba(17, 17, 19, 0.14) 0);
+  background: linear-gradient(90deg, #f2b705 calc(var(--rating) / 5 * 100%), rgba(255, 255, 255, 0.2) 0);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -3343,7 +3430,7 @@ button[aria-busy="true"] {
   width: 9px;
   height: 9px;
   border-radius: 3px;
-  background: var(--ink);
+  background: var(--hair-strong);
 }
 
 .timeline li:last-child::before {
@@ -3438,7 +3525,7 @@ button[aria-busy="true"] {
 }
 
 .doc li::marker {
-  color: var(--blue);
+  color: var(--blue-bright);
 }
 
 .contact-chip {
@@ -3629,7 +3716,7 @@ button[aria-busy="true"] {
 
 .work > div:first-child {
   position: sticky;
-  top: calc(var(--header-h) + 32px);
+  top: calc(var(--header-h) + var(--header-gap) + 32px);
 }
 
 .work h2 {
@@ -3711,7 +3798,7 @@ textarea::placeholder {
 input:hover,
 select:hover,
 textarea:hover {
-  border-color: rgba(17, 17, 19, 0.32);
+  border-color: rgba(255, 255, 255, 0.38);
 }
 
 input:focus,
@@ -3771,13 +3858,13 @@ textarea:focus {
 }
 
 .pick-chip:hover {
-  border-color: rgba(17, 17, 19, 0.36);
+  border-color: rgba(255, 255, 255, 0.42);
 }
 
 .pick-chip[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
-  color: #fff;
+  color: var(--paper);
 }
 
 .form-status {
@@ -3785,7 +3872,7 @@ textarea:focus {
   padding: 12px 14px;
   border-radius: var(--r-sm);
   background: var(--blue-soft);
-  color: var(--blue);
+  color: var(--blue-bright);
   font-size: 0.92rem;
   font-weight: 550;
 }
@@ -3836,7 +3923,8 @@ textarea:focus {
 .site-footer {
   overflow: hidden;
   padding: clamp(64px, 8vw, 96px) 0 0;
-  background: var(--ink);
+  border-top: 1px solid var(--hair);
+  background: transparent;
   color: var(--on-dark-2);
 }
 
@@ -3946,6 +4034,38 @@ textarea:focus {
 
 .reveal {
   opacity: 1;
+}
+
+/* Moving between pages: the browser cross-fades (no JS; browsers without it just load) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
+
+  /* The header stays put while the page under it changes */
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
+
+/* Section titles and project panels rise in as they enter the screen. Scroll-driven, so it
+   needs no script and simply does not run where unsupported; content is never hidden. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head,
+    .work-list > *,
+    .app-card,
+    .cta-band {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
