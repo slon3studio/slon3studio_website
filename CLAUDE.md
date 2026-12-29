@@ -18,7 +18,7 @@ Deeper docs live in `docs/` (start with `docs/ARCHITECTURE.md` and `docs/DESIGN_
   owner's OK. Plain HTML + one `style.css` + one `script.js`.
 - **Every page change is made in both languages**: English at `/…`, Slovenian twin at `/sl/…`.
   Support / Privacy / Terms pages are English only (by design).
-- **Preserve the brand**: yellow `#fdd303`, ink `#111113`, blue elephant gradient, Archivo + Inter,
+- **Preserve the brand**: black and blue since v53 (ink `#111113`, elephant blue `#0a5bd6`, no yellow), Archivo + Inter,
   the "3 + elephant" logo, white canvas (since the Dec 2026 redesign). No new colours, fonts or visual styles without approval.
 - **Don't change production HTML/CSS/JS/images without the owner's approval** for that change.
 - Owner communicates in **Slovenian**; write code comments and technical docs in **English**.
@@ -81,7 +81,7 @@ See `docs/TESTING.md`. Firefox is configured but does not launch on this Mac (ma
 - After editing `style.css` or `script.js`, bump `?v=` on all pages (sed across EN + SL).
 
 **CSS**
-- Use the tokens in `:root` (`--yellow`, `--ink`, `--blue`, `--hair`, `--radius`, `--display`, …).
+- Use the tokens in `:root` (`--ink`, `--blue`, `--blue-bright`, `--hair`, `--radius`, `--display`, …).
   Reuse existing components (`.btn*`, `.package`, `.app-card`, `.post`, `.cta-band`, `.eyebrow`).
 - Add new rules next to the component they change, not as another override layer at the end.
   Avoid `!important`. Breakpoints in use: 1080 (nav menu), 960, 860, 720, 620 px.

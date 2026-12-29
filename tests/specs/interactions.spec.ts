@@ -8,7 +8,7 @@ test.beforeEach(async ({ context }) => {
 });
 
 test("package finder: answers change the recommended package", async ({ page }) => {
-  await page.goto("/#finder");
+  await page.goto("/services#finder");
   const finder = page.locator(".finder");
   const visible = () => finder.locator(".fr:not([hidden]) h3");
   await expect(visible()).toHaveText("Business website");
@@ -29,7 +29,7 @@ test("package finder: answers change the recommended package", async ({ page }) 
 
   await finder.locator('.fq[data-q="need"] .fq-opt[data-value="unsure"]').click();
   await expect(finder.locator('.fq[data-q="care"]')).toBeHidden();
-  await expect(finder.locator(".fr:not([hidden]) a.btn-yellow")).toHaveAttribute("href", /contact(\.html)?#work/);
+  await expect(finder.locator(".fr:not([hidden]) a.btn-accent")).toHaveAttribute("href", /contact(\.html)?#work/);
 });
 
 test("projects filter: chips show matching apps only", async ({ page }) => {

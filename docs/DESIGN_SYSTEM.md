@@ -1,28 +1,32 @@
 # Design system
 
-The December 2026 redesign (`style.css?v=52`; v50 added the work section, app screens on the
+The December 2026 redesign (`style.css?v=53`; v50 added the work section, app screens on the
 projects and app pages, steps in a row and the dark closing band; v51 added the split headers,
-more space between sections and the services FAQ with a sticky heading; v52 made the header an ink bar, with a white menu sheet on phones and theme-color #111113). `style.css` is one file in one order: tokens, base,
+more space between sections and the services FAQ with a sticky heading; v52 made the header an ink bar, with a white menu sheet on phones and theme-color #111113; v53 switched the accent to blue, the header mark to the 3 and elephant,
+made the store marks links, and cut the home page to hero, packages, work, steps and the closing
+band; the finder moved to services). `style.css` is one file in one order: tokens, base,
 header, buttons, then one block per component in the order they appear on the pages, then motion
 and utilities. There are no override layers at the end: change a component where it is defined.
 The previous design (v47) is in git history.
 
 ## 1. Idea
 
-A quiet white canvas, large confident type, few boxes. The brand carries one strong accent:
-**the yellow tile**, the square the logo sits on. Yellow means "this is the one" and is used only for
+A quiet white canvas, large confident type, few boxes. Since v53 (29 Dec 2026, owner's request)
+the brand is **black and blue**: ink `#111113` and the elephant's blue `--blue` `#0a5bd6`
+(`--blue-bright` `#4aa3ff` for marks and text on ink, `--blue-deep` for hover). Yellow is no longer
+used anywhere. Blue means "this is the one" and is used only for
 
-- the main call to action (`.nav-cta`, `.btn-yellow`),
+- the main call to action (`.nav-cta`, `.btn-accent`, the home hero's first button),
 - where you are: a 3 px bar under the current header link and app tab, a small square in the phone menu,
 - the 10 px tile before a label (`.eyebrow`, `.fr-label`, `.promo-note`),
 - the numbers of a real sequence (`.steps`, `.quote-steps`),
-- prices and checks on the one dark package card.
+- prices, checks, the badge and the button on the one dark package card,
+- the hover of the store marks.
 
-The elephant's blue stays in the logo, links, focus rings and check marks. Dark ink surfaces are
-limited to the featured package, the package finder result, the closing band, the lightbox and the
-footer.
+Links, focus rings and check marks are blue too. Dark ink surfaces: the header bar, the featured
+package, the finder result, the closing band, the lightbox and the footer.
 
-Owner decisions that still apply: logo shown alone (no frame, device or mock-up), no heavy yellow,
+Owner decisions that still apply: logo shown alone (no frame, device or mock-up), 
 no childish or "bubble" styling, soft-rectangle buttons (12 px), no animated elephant.
 
 ## 2. Tokens (`:root`)
@@ -35,8 +39,7 @@ no childish or "bubble" styling, soft-rectangle buttons (12 px), no animated ele
 | `--text-2` | `#3b3b41` | Body copy in sections, list text |
 | `--muted` | `#5c5c64` | Secondary text (6.6:1 on white) |
 | `--hair` / `--hair-strong` | ink at 9 % / 17 % | Dividers, card borders / control borders |
-| `--yellow` / `--yellow-deep` | `#fdd303` / `#ecc400` | The tile (see above) / its hover |
-| `--blue` / `--blue-soft` | `#0a5bd6` / 8 % | Links, focus, checks / focus halo, form status |
+| `--blue` / `--blue-deep` / `--blue-bright` | `#0a5bd6` / `#0848ab` / `#4aa3ff` | The accent, links, focus, checks (see above) / its hover / on ink; `--blue-soft` 8 % for halos |
 | `--green` | `#1d9a54` | "Live" dot on status pills |
 | `--red` | `#d92d4b` | Errors |
 | `--on-dark`, `-2`, `-3`, `--on-dark-hair` | white, 72 %, 52 %, 12 % | Text and lines on ink |
@@ -87,7 +90,7 @@ dates use tabular figures.
 
 ## 5. Components
 
-**Buttons** `.btn` + `.btn-primary` (ink), `.btn-ghost` (white, outlined), `.btn-yellow`, `.btn-ghost-light`
+**Buttons** `.btn` + `.btn-primary` (ink), `.btn-ghost` (white, outlined), `.btn-accent`, `.btn-ghost-light`
 (on ink). 48 px tall, radius 12, no arrows in labels, press shrinks to 98 %. Inside the light
 `.cta-band` the light-ghost variant renders as a normal ghost.
 
@@ -96,18 +99,18 @@ app (inside `.app-actions-row`) is the same size, white with an ink outline. Pho
 web app full width underneath; one column at ≤ 360 px or when there is a single store.
 
 **Packages** `.packages`: one panel split by 1 px hairlines (grid gap on a hairline background), 4 → 2
-→ 1 columns. `.is-featured` is the ink column with yellow price, checks and button. Promo badge top
+→ 1 columns. `.is-featured` is the ink column with blue price, checks and button. Promo badge top
 right. `.app-plans` (5 plans) turns into a price list (name | price, members | yearly) ≤ 960 px.
 "Custom quote" prices render smaller (`:has()`).
 
-**Status pill** stone pill, green dot for `.live`; yellow on the featured package.
+**Status pill** stone pill, green dot for `.live`; blue on the featured package.
 
 **Finder** bordered panel, option buttons (ink when pressed), ink result panel.
 
 **Lists** `.post-points`, `.feature-grid`, `.hero-ticks` use a blue check mark (CSS borders).
 `.feature-grid` is 3 → 2 → 1 columns with hairlines. `.why-list` is a 2 × 2 grid.
 
-**Steps** numbered on small yellow tiles; hairlines between steps. `.steps-row` (home) puts the
+**Steps** numbered on small blue tiles; hairlines between steps. `.steps-row` (home) puts the
 four side by side joined by a line (2 × 2 ≤ 960, the plain list ≤ 620). `.why-band` is a stone
 panel with `.why-list` in four columns.
 
@@ -116,7 +119,7 @@ side, two screenshots (`assets/promo/<App>/1|2-440.webp`) on the other, cut off 
 bottom edge; `.is-flipped` swaps the sides. `.work-mini` is the smaller two-up card (Mouse Controller,
 Slippy). Screens are decorative there (`alt=""`, `aria-hidden`), the app name is the link.
 
-**Closing band** `.cta-band`: ink panel, white headline, yellow button, the light logo mark
+**Closing band** `.cta-band`: ink panel, white headline, blue button, the light logo mark
 (`logo-mark-light.svg`, CSS background) on the right; above the headline on phones. On home,
 services, about and the projects page.
 
@@ -132,8 +135,8 @@ beside the name and store buttons; `contain: size` keeps it from stretching the 
 **Forms** fields 50 px, radius 12, blue focus border with a soft halo; chips are pills; the quote
 form sits in a white panel with a soft shadow.
 
-**Header** frosted white, links in `--muted`, current link ink with the yellow bar. Below 1080 px a
-full-height sheet with large Archivo links, a full-width yellow CTA and the language switch. The
+**Header** an ink bar (v52), white mark, links in `--on-dark-2`, current link white with the bright blue
+bar, blue CTA. Below 1080 px a full-height white sheet with large Archivo links, a full-width blue CTA and the language switch. The
 ☰ is an inline SVG whose lines turn into an ✕. The page does not scroll behind the open menu.
 
 **Footer** ink, four columns (2 on tablets), and the name `slon3studio` very large at 6 % white on
@@ -151,11 +154,11 @@ the bottom edge.
 
 | File | Use |
 |---|---|
-| `assets/logo.svg` | Square logo on yellow: header brand (38 px, 34 px on phones, corners rounded 22.5 % like an app icon), favicon |
+| `assets/logo.svg` | Square ink tile with the light mark (v53): favicon; `logo-32.png`, `apple-touch-icon.png`, `logo-512.png` and `favicon.ico` are rendered from it |
 | `assets/logo-mark.svg` | Transparent mark, dark 3: home hero and About |
-| `assets/logo-mark-light.svg` | Transparent mark, white 3: footer |
+| `assets/logo-mark-light.svg` | Transparent mark, white 3: header bar (34 px high, 30 px on phones), footer, closing band |
 | `assets/logo-32.png`, `apple-touch-icon.png`, `/favicon.ico` | Icons |
-| `assets/og-en.png`, `og-sl.png` | Social cards (still the v47 look; see B-3) |
+| `assets/og-en.png`, `og-sl.png` | Social cards, ink with the light mark (v53); linked with `?v=2` |
 
 ## Part B: open suggestions (need the owner's approval)
 

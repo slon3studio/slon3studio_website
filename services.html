@@ -16,22 +16,22 @@
   <meta property="og:title" content="Website and app packages with fixed prices | slon3studio" />
   <meta property="og:description" content="Four clear packages for small businesses: a landing page, a business website, a mobile app or a custom app. A fixed price in a written quote before work starts." />
   <meta property="og:url" content="https://slon3studio.si/services" />
-  <meta property="og:image" content="https://slon3studio.si/assets/og-en.png" />
+  <meta property="og:image" content="https://slon3studio.si/assets/og-en.png?v=2" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#111113" />
-  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png" />
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2" />
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=52" />
+  <link rel="stylesheet" href="style.css?v=53" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
       <a class="brand" href="./">
-        <img src="assets/logo.svg" alt="" width="40" height="40" />
+        <img src="assets/logo-mark-light.svg" alt="" width="51" height="40" />
         slon3studio
       </a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><svg class="nav-toggle-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
@@ -102,6 +102,52 @@
       </div>
     </section>
 
+    <section class="section" id="finder">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Find your package</span>
+          <h2>Three questions, one clear answer</h2>
+          <p>Answer three quick questions and see which package fits, what it costs and how long it takes.</p>
+        </div>
+        <div class="finder reveal">
+          <div class="finder-qs"><fieldset class="fq" data-q="need"><legend>What do you need?</legend><div class="fq-opts"><button type="button" class="fq-opt" data-value="site" aria-pressed="true">A website</button><button type="button" class="fq-opt" data-value="app" aria-pressed="false">A mobile app</button><button type="button" class="fq-opt" data-value="unsure" aria-pressed="false">I'm not sure yet</button></div></fieldset><fieldset class="fq" data-q="site"><legend>How big is it?</legend><div class="fq-opts"><button type="button" class="fq-opt" data-value="landing" aria-pressed="false">One page is enough</button><button type="button" class="fq-opt" data-value="website" aria-pressed="true">Several pages, languages or a customer login</button></div></fieldset><fieldset class="fq" data-q="app" hidden><legend>What should the app do?</legend><div class="fq-opts"><button type="button" class="fq-opt" data-value="app" aria-pressed="true">One focused idea, no accounts</button><button type="button" class="fq-opt" data-value="custom" aria-pressed="false">Accounts, shared data or a web version</button></div></fieldset><fieldset class="fq" data-q="care"><legend>Keep it running after launch?</legend><div class="fq-opts"><button type="button" class="fq-opt" data-value="yes" aria-pressed="false">Yes, look after it</button><button type="button" class="fq-opt" data-value="no" aria-pressed="true">Not for now</button></div></fieldset></div>
+          <div class="finder-result" aria-live="polite">
+            <div class="fr" data-result="landing" hidden>
+              <span class="fr-label">Fits you best</span>
+              <h3>Landing page</h3>
+              <p class="fr-price"><span class="price-from">from</span> <span class="amount" data-price="290" data-promo="145">&euro;290</span></p>
+              <ul class="fr-meta"><li>Ready in 1 week</li><li>A new business, product or event</li><li class="fr-care" hidden>+ Care plan from <span class="amount-fixed">&euro;49</span> / month</li></ul>
+              <div class="btn-row"><a class="btn btn-accent" href="contact?package=landing#work">Get a quote</a><a class="btn btn-ghost-light" href="plans/landing">View plan</a></div>
+            </div><div class="fr" data-result="website">
+              <span class="fr-label">Fits you best</span>
+              <h3>Business website</h3>
+              <p class="fr-price"><span class="price-from">from</span> <span class="amount" data-price="490" data-promo="245">&euro;490</span></p>
+              <ul class="fr-meta"><li>Ready in 2 weeks</li><li>Small businesses that need a full site</li><li class="fr-care" hidden>+ Care plan from <span class="amount-fixed">&euro;49</span> / month</li></ul>
+              <div class="btn-row"><a class="btn btn-accent" href="contact?package=website#work">Get a quote</a><a class="btn btn-ghost-light" href="plans/website">View plan</a></div>
+            </div><div class="fr" data-result="app" hidden>
+              <span class="fr-label">Fits you best</span>
+              <h3>Mobile app</h3>
+              <p class="fr-price"><span class="price-from">from</span> <span class="amount" data-price="1490" data-promo="745">&euro;1,490</span></p>
+              <ul class="fr-meta"><li>Ready in 6 to 10 weeks</li><li>iPhone and Android from one codebase</li><li class="fr-care" hidden>+ Care plan from <span class="amount-fixed">&euro;49</span> / month</li></ul>
+              <div class="btn-row"><a class="btn btn-accent" href="contact?package=app#work">Get a quote</a><a class="btn btn-ghost-light" href="plans/app">View plan</a></div>
+            </div><div class="fr" data-result="custom" hidden>
+              <span class="fr-label">Fits you best</span>
+              <h3>Custom app</h3>
+              <p class="fr-price">Custom quote</p>
+              <ul class="fr-meta"><li>A fixed price for each stage</li><li>Accounts, shared data and a web version</li><li class="fr-care" hidden>+ Care plan from <span class="amount-fixed">&euro;49</span> / month</li></ul>
+              <div class="btn-row"><a class="btn btn-accent" href="contact?package=custom#work">Get a quote</a><a class="btn btn-ghost-light" href="plans/custom">View plan</a></div>
+            </div><div class="fr" data-result="unsure" hidden>
+              <span class="fr-label">Fits you best</span>
+              <h3>Let's work it out together</h3>
+              <p class="fr-price">Free, no obligation</p>
+              <ul class="fr-meta"><li>Reply by email</li><li>Describe your idea in a few sentences and we suggest the right package.</li><li class="fr-care" hidden>+ Care plan from <span class="amount-fixed">&euro;49</span> / month</li></ul>
+              <div class="btn-row"><a class="btn btn-accent" href="contact#work">Get a quote</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="process">
       <div class="container">
         <div class="section-head reveal">
@@ -131,7 +177,7 @@
             <p>Tell us in a few sentences. We reply by email with a few questions and a first estimate.</p>
           </div>
           <div class="btn-row">
-            <a class="btn btn-yellow" href="contact#work">Get a quote</a>
+            <a class="btn btn-accent" href="contact#work">Get a quote</a>
             <a class="btn btn-ghost-light" href="mailto:slon3studio@gmail.com">Email us</a>
           </div>
         </div>
@@ -145,7 +191,7 @@
         <div class="footer-brand">
           <img src="assets/logo-mark-light.svg" alt="" width="64" height="51" loading="lazy" />
           <p>Websites and mobile apps for small businesses, designed and built in Slovenia.</p>
-          <a class="btn btn-yellow" href="contact#work">Get a quote</a>
+          <a class="btn btn-accent" href="contact#work">Get a quote</a>
         </div>
         <nav class="footer-col" aria-label="Studio"><h3>Studio</h3><ul><li><a href="services">Services</a></li><li><a href="projects/">Projects</a></li><li><a href="news">News</a></li><li><a href="about">About</a></li><li><a href="contact">Contact</a></li></ul></nav>
         <nav class="footer-col" aria-label="Projects"><h3>Projects</h3><ul><li><a href="projects/Rotera/">Rotera</a></li><li><a href="projects/MouseController/">Mouse Controller</a></li><li><a href="projects/PayDay/">PayDay</a></li><li><a href="projects/Tacka/">Ta&#269;ka</a></li><li><a href="projects/Slippy/">Slippy</a></li></ul></nav>

@@ -1,12 +1,12 @@
-/* slon3studio: shared styles for every page (redesign, December 2026, v52)
+/* slon3studio: shared styles for every page (redesign, December 2026, v53)
 
    One system, top to bottom: tokens, base, layout, header, buttons, then one block per component
    in the order they appear on the pages, then utilities. No override layers: change a component
    where it is defined. Documented in docs/DESIGN_SYSTEM.md.
 
-   Brand: tile yellow #fdd303 (the logo's square), ink #111113 and the elephant's blue gradient,
-   Archivo for display and Inter for text. Yellow marks "this is the one": the main call to action,
-   where you are in the navigation, and the small tile before a label. */
+   Brand (v53): black and blue. Ink #111113 and the elephant's blue (#0a5bd6, brighter #4aa3ff on
+   ink), Archivo for display and Inter for text. Blue marks "this is the one": the main call to
+   action, where you are in the navigation, and the small tile before a label. */
 
 :root {
   /* Colour */
@@ -21,9 +21,9 @@
   --muted: #5c5c64;
   --hair: rgba(17, 17, 19, 0.09);
   --hair-strong: rgba(17, 17, 19, 0.17);
-  --yellow: #fdd303;
-  --yellow-deep: #ecc400;
-  --blue: #0a5bd6;
+  --blue: #0a5bd6; /* the accent: the elephant's blue (black and blue since v53) */
+  --blue-deep: #0848ab;
+  --blue-bright: #4aa3ff; /* the same blue for marks and text on ink */
   --blue-soft: rgba(10, 91, 214, 0.08);
   --green: #1d9a54;
   --red: #d92d4b;
@@ -230,7 +230,7 @@ b {
 }
 
 ::selection {
-  background: var(--yellow);
+  background: rgba(10, 91, 214, 0.18);
   color: var(--ink);
 }
 
@@ -264,7 +264,7 @@ b {
   color: inherit; /* the elephant's blue lives in the logo now, not in headlines */
 }
 
-/* The yellow tile: the logo's square, used small before a label */
+/* A small blue tile before a label */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -280,7 +280,7 @@ b {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: var(--yellow);
+  background: var(--blue);
 }
 
 .section-head {
@@ -330,8 +330,7 @@ b {
 
 /* Check mark used by every "what's included" list */
 .post-points li::before,
-.feature-grid li::before,
-.hero-ticks li::before {
+.feature-grid li::before {
   content: "";
   position: absolute;
   left: 3px;
@@ -377,9 +376,8 @@ b {
 }
 
 .brand img {
-  width: 38px;
-  height: 38px;
-  border-radius: 22.5%; /* the logo as an app icon: rounded like the apps it sits next to */
+  width: auto;
+  height: 34px; /* the light mark (white 3, blue elephant) on the ink bar */
 }
 
 .site-nav {
@@ -409,10 +407,10 @@ b {
 }
 
 .site-nav a:focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--blue-bright);
 }
 
-/* "You are here": a short yellow bar, the same mark as the app tabs */
+/* "You are here": a short blue bar, the same mark as the app tabs */
 .site-nav a[aria-current="page"]::after {
   content: "";
   position: absolute;
@@ -421,20 +419,20 @@ b {
   bottom: 1px;
   height: 3px;
   border-radius: 2px;
-  background: var(--yellow);
+  background: var(--blue-bright);
 }
 
 .site-nav .nav-cta {
   margin-left: 14px;
   padding: 11px 18px;
   border-radius: var(--r-sm);
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
   font-weight: 650;
 }
 
 .site-nav .nav-cta:hover {
-  background: var(--yellow-deep);
+  background: var(--blue-deep);
   color: var(--ink);
 }
 
@@ -466,7 +464,7 @@ b {
 }
 
 .nav-toggle:focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--blue-bright);
 }
 
 .nav-toggle-icon path {
@@ -583,8 +581,7 @@ b {
   }
 
   .brand img {
-    width: 34px;
-    height: 34px;
+    height: 30px;
   }
 }
 
@@ -631,13 +628,13 @@ b {
   border-color: rgba(17, 17, 19, 0.28);
 }
 
-.btn-yellow {
-  background: var(--yellow);
-  color: var(--ink);
+.btn-accent {
+  background: var(--blue);
+  color: #fff;
 }
 
-.btn-yellow:hover {
-  background: var(--yellow-deep);
+.btn-accent:hover {
+  background: var(--blue-deep);
 }
 
 .btn-ghost-light {
@@ -683,7 +680,7 @@ button[aria-busy="true"] {
 /* ---------- Home hero ---------- */
 
 .hero {
-  padding: clamp(40px, 7vw, 104px) 0 clamp(48px, 7vw, 96px);
+  padding: clamp(40px, 7vw, 104px) 0 clamp(16px, 3vw, 48px);
   overflow: hidden;
 }
 
@@ -742,24 +739,46 @@ button[aria-busy="true"] {
   font-variant-numeric: tabular-nums;
 }
 
-.hero-ticks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero-ticks li {
-  position: relative;
-  padding-left: 22px;
+/* Proof instead of promises: the studio's own apps, one line, linked to the projects */
+.hero-proof {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
   font-size: 0.9375rem;
   color: var(--muted);
+  text-decoration: none;
 }
 
-.hero-ticks li::before {
-  top: 0.48em;
+.hero-proof strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hero-proof-icons {
+  display: flex;
+  flex: none;
+}
+
+.hero-proof-icons img {
+  width: 36px;
+  height: 36px;
+  border-radius: 22.5%;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--hair);
+  transition: transform 0.25s var(--ease);
+}
+
+.hero-proof-icons img + img {
+  margin-left: -8px;
+}
+
+.hero-proof:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.hero-proof:hover .hero-proof-icons img {
+  transform: translateY(-2px);
 }
 
 .logo-stage {
@@ -816,77 +835,21 @@ button[aria-busy="true"] {
     flex: 1 1 auto;
   }
 
-  .hero-ticks {
-    flex-direction: column;
-    margin-top: 32px;
-  }
-}
-
-/* ---------- Trust strip ---------- */
-
-.trust {
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-}
-
-.trust-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  padding: 36px 28px;
-  border-left: 1px solid var(--hair);
-}
-
-.stat:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.stat-num {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  font: 800 clamp(2.4rem, 1.6rem + 2.2vw, 3.4rem)/1 var(--display);
-  letter-spacing: -0.04em;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-
-.stat-num small {
-  font: 600 1rem/1 var(--sans);
-  letter-spacing: 0;
-  color: var(--muted);
-}
-
-.stat-label {
-  max-width: 22ch;
-  margin-top: 12px;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--muted);
-}
-
-@media (max-width: 860px) {
-  .trust-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .hero-proof {
+    gap: 12px;
+    margin-top: 36px;
+    font-size: 0.875rem;
   }
 
-  .stat {
-    padding: 28px 0 28px 22px;
+  .hero-proof-icons img {
+    width: 28px;
+    height: 28px;
   }
 
-  .stat:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
+  .hero-proof-icons img + img {
+    margin-left: -7px;
   }
 
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid var(--hair);
-  }
 }
 
 /* ---------- Our work (home) ----------
@@ -1114,6 +1077,10 @@ button[aria-busy="true"] {
   box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
+.store-marks .is-web:hover {
+  box-shadow: inset 0 0 0 1.5px var(--blue);
+}
+
 /* ---------- Packages (services, home, app plans) ----------
    One panel split by hairlines rather than separate floating cards. */
 
@@ -1222,7 +1189,7 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .package-price {
-  color: var(--yellow);
+  color: var(--blue-bright);
 }
 
 .package.is-featured .package-best,
@@ -1233,16 +1200,16 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .post-points li::before {
-  border-color: var(--yellow);
+  border-color: var(--blue-bright);
 }
 
 .package.is-featured .btn-primary {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .package.is-featured .btn-primary:hover {
-  background: var(--yellow-deep);
+  background: var(--blue-deep);
 }
 
 .status-pill {
@@ -1266,8 +1233,8 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .status-pill {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .package.is-featured .status-pill::before {
@@ -1288,8 +1255,8 @@ button[aria-busy="true"] {
 }
 
 .package.is-featured .promo-badge {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 @media (max-width: 1080px) {
@@ -1512,7 +1479,7 @@ button[aria-busy="true"] {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: var(--yellow);
+  background: var(--blue);
 }
 
 .fr h3 {
@@ -1527,7 +1494,7 @@ button[aria-busy="true"] {
   margin: 0 0 22px;
   font: 800 1.6rem/1.1 var(--display);
   letter-spacing: -0.03em;
-  color: var(--yellow);
+  color: var(--blue-bright);
 }
 
 .fr-price .price-from,
@@ -1579,7 +1546,7 @@ button[aria-busy="true"] {
   }
 }
 
-/* A real sequence, so it is numbered: each number sits on a small yellow tile */
+/* A real sequence, so it is numbered: each number sits on a small blue tile */
 .steps,
 .quote-steps {
   margin: 0;
@@ -1613,8 +1580,8 @@ button[aria-busy="true"] {
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
   font: 800 0.95rem/1 var(--display);
 }
 
@@ -1627,38 +1594,6 @@ button[aria-busy="true"] {
 
 .quote-steps strong {
   color: var(--ink);
-}
-
-.why-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 32px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.why-list li {
-  padding: 20px 0 22px;
-  border-top: 1px solid var(--hair);
-}
-
-.why-list strong {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-
-.why-list span {
-  font-size: 0.97rem;
-  color: var(--muted);
-}
-
-@media (max-width: 520px) {
-  .why-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Home: the four steps side by side, joined by a line */
@@ -1701,37 +1636,8 @@ button[aria-busy="true"] {
   font-size: 1.125rem;
 }
 
-.why-band {
-  margin-top: clamp(56px, 7vw, 96px);
-  padding: clamp(28px, 4.5vw, 56px);
-  border-radius: var(--r-lg);
-  background: var(--stone);
-}
-
-.why-band h3 {
-  max-width: 22ch;
-  margin-bottom: 32px;
-  font-size: clamp(1.6rem, 1.15rem + 1.4vw, 2.25rem);
-  font-weight: 800;
-  letter-spacing: -0.034em;
-  line-height: 1.08;
-}
-
-.why-band .why-list {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0 28px;
-}
-
-.why-band .why-list li {
-  border-top-color: var(--hair-strong);
-}
-
 @media (max-width: 960px) {
   .steps-row,
-  .why-band .why-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .steps-row li:nth-child(2)::after {
     display: none;
   }
@@ -1763,13 +1669,6 @@ button[aria-busy="true"] {
     display: none;
   }
 
-  .why-band {
-    border-radius: var(--r);
-  }
-
-  .why-band .why-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* FAQ: on services the heading stays in view on the left while the questions scroll on the right */
@@ -1922,7 +1821,7 @@ button[aria-busy="true"] {
 }
 
 /* ---------- Closing call to action ----------
-   Dark, with the light logo mark (white 3, blue elephant) large beside the ask; the yellow button
+   Dark, with the light logo mark (white 3, blue elephant) large beside the ask; the blue button
    is the one bright thing in it. */
 
 .cta-band {
@@ -1975,7 +1874,7 @@ button[aria-busy="true"] {
 }
 
 .cta-band :focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--blue-bright);
 }
 
 @media (max-width: 720px) {
@@ -2096,7 +1995,7 @@ button[aria-busy="true"] {
   width: 8px;
   height: 8px;
   border-radius: 2px;
-  background: var(--yellow);
+  background: var(--blue);
 }
 
 .not-found h1 {
@@ -2285,9 +2184,31 @@ button[aria-busy="true"] {
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
-a.app-card:hover {
+.app-card:has(.app-card-link):hover {
   border-color: var(--hair-strong);
   box-shadow: var(--shadow);
+}
+
+/* The app's name is the card's link and covers the whole card; the store marks sit above it */
+.app-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.app-card-link:focus-visible {
+  outline: none;
+}
+
+.app-card:has(.app-card-link:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 /* Where to get it: dark marks with the store's logo, stacked in the top right corner */
@@ -2306,15 +2227,31 @@ a.app-card:hover {
 
 .store-marks li {
   display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px 6px 9px;
   border-radius: 9px;
   background: var(--ink);
   color: #fff;
   font: 600 0.8125rem/1.2 var(--sans);
   letter-spacing: -0.005em;
   white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+/* Each mark is a link straight to that store; it sits above the card's own link */
+.store-marks a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px 6px 9px;
+  border-radius: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+.store-marks li:hover {
+  background: var(--blue);
+  color: #fff;
 }
 
 .store-marks svg {
@@ -2342,7 +2279,7 @@ a.app-card:hover {
   transition: transform 0.4s var(--ease);
 }
 
-a.app-card:hover .app-card-shot img {
+.app-card:has(.app-card-link):hover .app-card-shot img {
   transform: translateY(-8px);
 }
 
@@ -2682,7 +2619,7 @@ a.app-card:hover .app-card-shot img {
   bottom: 0;
   height: 3px;
   border-radius: 2px 2px 0 0;
-  background: var(--yellow);
+  background: var(--blue);
 }
 
 .app-subnav a:focus-visible {
@@ -2861,8 +2798,8 @@ a.app-card:hover .app-card-shot img {
   width: 40px;
   height: 40px;
   border-radius: 11px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .download-card-icon svg {
@@ -3100,8 +3037,8 @@ a.app-card:hover .app-card-shot img {
 }
 
 .lightbox .gallery-btn:hover {
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  color: #fff;
 }
 
 .lightbox .gallery-btn:disabled {
@@ -3130,9 +3067,9 @@ a.app-card:hover .app-card-shot img {
 }
 
 .lightbox-close:hover {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--ink);
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
 }
 
 /* Video */
@@ -3326,7 +3263,7 @@ a.app-card:hover .app-card-shot img {
 }
 
 .timeline li:last-child::before {
-  background: var(--yellow);
+  background: var(--blue);
 }
 
 .timeline time {
