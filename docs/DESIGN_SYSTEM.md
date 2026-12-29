@@ -1,6 +1,7 @@
 # Design system
 
-The December 2026 redesign (`style.css?v=49`). `style.css` is one file in one order: tokens, base,
+The December 2026 redesign (`style.css?v=50`; v50 added the work section, app screens on the
+projects and app pages, steps in a row and the dark closing band). `style.css` is one file in one order: tokens, base,
 header, buttons, then one block per component in the order they appear on the pages, then motion
 and utilities. There are no override layers at the end: change a component where it is defined.
 The previous design (v47) is in git history.
@@ -17,7 +18,8 @@ A quiet white canvas, large confident type, few boxes. The brand carries one str
 - prices and checks on the one dark package card.
 
 The elephant's blue stays in the logo, links, focus rings and check marks. Dark ink surfaces are
-limited to the featured package, the package finder result, the lightbox and the footer.
+limited to the featured package, the package finder result, the closing band, the lightbox and the
+footer.
 
 Owner decisions that still apply: logo shown alone (no frame, device or mock-up), no heavy yellow,
 no childish or "bubble" styling, soft-rectangle buttons (12 px), no animated elephant.
@@ -65,8 +67,10 @@ dates use tabular figures.
 
 - Left-aligned throughout. Container 1200 px.
 - Breakpoints: 1080 (header menu), 960, 860 (main stack point), 720, 620, 520, 360.
-- Home: hero (copy + logo mark; on phones the mark sits small above the headline), trust strip of
-  four numbers split by hairlines, packages, finder, how it works + why us, own projects, CTA band.
+- Home: hero (copy + logo mark alone, owner decision; on phones the mark sits small above the
+  headline), trust strip of four numbers split by hairlines, packages, finder, our work (`#projects`),
+  how it works (steps in a row) with the "why" band, CTA band. Client services stay first; the apps
+  come after them as proof of the work.
 - Inner pages: `.page-hero` (eyebrow, h1, lead, promo note) then sections.
 - App pages: icon beside eyebrow and name (CSS grid with `display: contents` on the text wrapper,
   no extra markup), description, store buttons in **one row**, then the page tabs as an underlined
@@ -96,11 +100,27 @@ right. `.app-plans` (5 plans) turns into a price list (name | price, members | y
 **Lists** `.post-points`, `.feature-grid`, `.hero-ticks` use a blue check mark (CSS borders).
 `.feature-grid` is 3 → 2 → 1 columns with hairlines. `.why-list` is a 2 × 2 grid.
 
-**Steps** numbered on small yellow tiles; hairlines between steps.
+**Steps** numbered on small yellow tiles; hairlines between steps. `.steps-row` (home) puts the
+four side by side joined by a line (2 × 2 ≤ 960, the plain list ≤ 620). `.why-band` is a stone
+panel with `.why-list` in four columns.
+
+**Our work** (home) `.work`: stone panel per app, text + `.store-marks.is-inline` + two links on one
+side, two screenshots (`assets/promo/<App>/1|2-440.webp`) on the other, cut off by the panel's
+bottom edge; `.is-flipped` swaps the sides. `.work-mini` is the smaller two-up card (Mouse Controller,
+Slippy). Screens are decorative there (`alt=""`, `aria-hidden`), the app name is the link.
+
+**Closing band** `.cta-band`: ink panel, white headline, yellow button, the light logo mark
+(`logo-mark-light.svg`, CSS background) on the right; above the headline on phones. On home,
+services, about and the projects page.
 
 **FAQ** `details` rows with a plus that turns into a minus.
 
-**App cards** (projects) bordered 28 px radius cards, hover border + shadow. Top right: `.store-marks`, a stacked list of dark marks with the store logo (App Store, Mac App Store, Google Play), in `projects/index.html` and the SL twin.
+**App cards** (projects) bordered 28 px radius cards, hover border + shadow. `.app-card-shot` on top:
+the app's first screen on stone, cut off by the card, with the icon sitting on its edge. Then name,
+text, `.store-marks` (dark marks with the store logo, in a row), tags, link.
+
+**App hero screens** `.app-hero-shot` (overview pages only, ≥ 961 px): two screens on a stone panel
+beside the name and store buttons; `contain: size` keeps it from stretching the text rows.
 
 **Forms** fields 50 px, radius 12, blue focus border with a soft halo; chips are pills; the quote
 form sits in a white panel with a soft shadow.
@@ -134,7 +154,8 @@ the bottom edge.
 
 | # | Suggestion | Why |
 |---|---|---|
-| B-1 | App pages: show the first screenshot beside the hero on desktop | Fills the empty right side and shows the product straight away |
+| B-1 | Done in v50 (`.app-hero-shot`) | |
+| B-5 | Phones: a "Get a quote" button fixed at the bottom after the first screen, hidden near the page's own call to action | More requests from phones; drafted in v50 but not shipped |
 | B-2 | Links in running text are underlined now; footer links only on hover. Underline them always if the owner wants | WCAG 1.4.1 |
 | B-3 | New OG images (1200 × 630) in the white style, one per app | Shared links still show the old look |
 | B-4 | Shorter phone layout for the four packages (horizontal swipe) | The stacked packages are long on phones |
