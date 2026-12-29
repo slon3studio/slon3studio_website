@@ -1,4 +1,4 @@
-/* slon3studio: shared styles for every page (redesign, December 2026, v55: night canvas, blue glow, floating bar)
+/* slon3studio: shared styles for every page (redesign, December 2026, v56: night canvas, blue glow, floating bar, less repetition)
 
    One system, top to bottom: tokens, base, layout, header, buttons, then one block per component
    in the order they appear on the pages, then utilities. No override layers: change a component
@@ -2452,19 +2452,8 @@ button[aria-busy="true"] {
   margin-bottom: 20px;
 }
 
-.app-card .card-link {
-  margin-top: auto;
-}
-
 .app-card.is-hidden {
   display: none;
-}
-
-.app-card.coming-soon {
-  justify-content: center;
-  border-style: dashed;
-  border-color: var(--hair-strong);
-  background: var(--stone);
 }
 
 .app-icon img {
@@ -3981,7 +3970,7 @@ textarea:focus {
 .footer-bottom {
   position: relative;
   margin-top: clamp(48px, 7vw, 80px);
-  padding-top: 22px;
+  padding: 22px 0 calc(32px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--on-dark-hair);
 }
 
@@ -3998,18 +3987,6 @@ textarea:focus {
   display: inline-block;
   padding: 3px 0;
   color: var(--on-dark-2);
-}
-
-/* The name, very large and very quiet, sitting on the bottom edge */
-.footer-word {
-  display: block;
-  margin: clamp(24px, 4vw, 48px) 0 0;
-  font: 800 clamp(3.5rem, 15.4vw, 14rem)/0.78 var(--display);
-  letter-spacing: -0.06em;
-  color: rgba(255, 255, 255, 0.06);
-  white-space: nowrap;
-  user-select: none;
-  transform: translateY(0.08em);
 }
 
 @media (max-width: 960px) {
