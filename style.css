@@ -1000,6 +1000,22 @@ button[aria-busy="true"] {
   transform: translateY(-8px);
 }
 
+/* A landscape (Mac) screen: a wider column, the whole image centred instead of cut off */
+.work-mini:has(.work-mini-shot.is-wide) {
+  grid-template-columns: minmax(0, 1fr) 52%;
+}
+
+.work-mini-shot.is-wide {
+  align-self: center;
+  padding: 0 24px 0 0;
+}
+
+.work-mini-shot.is-wide img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
 .work-all {
   margin: 40px 0 0;
   text-align: center;
@@ -1060,6 +1076,14 @@ button[aria-busy="true"] {
 
   .work-mini-shot {
     padding: 28px 20px 0 0;
+  }
+
+  .work-mini:has(.work-mini-shot.is-wide) {
+    grid-template-columns: minmax(0, 1fr) 46%;
+  }
+
+  .work-mini-shot.is-wide {
+    padding: 0 16px 0 0;
   }
 }
 
@@ -2283,6 +2307,20 @@ button[aria-busy="true"] {
   transform: translateY(-8px);
 }
 
+/* A landscape (Mac) screen fits whole, centred on the stone */
+.app-card-shot.is-wide {
+  display: grid;
+  place-items: center;
+  padding: 0 24px 34px;
+}
+
+.app-card-shot.is-wide img {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  border-radius: 12px;
+}
+
 .app-card .app-icon {
   position: relative;
   width: 68px;
@@ -2461,6 +2499,19 @@ button[aria-busy="true"] {
 
   .app-hero-shot img + img {
     margin-top: 48px;
+  }
+
+  /* One landscape (Mac) screen, whole and centred */
+  .app-hero-shot.is-wide {
+    align-items: center;
+    padding: 0 24px;
+  }
+
+  .app-hero-shot.is-wide img {
+    width: 100%;
+    height: auto;
+    align-self: center;
+    border-radius: 12px;
   }
 }
 
@@ -2894,6 +2945,15 @@ button[aria-busy="true"] {
   transition: box-shadow 0.25s;
 }
 
+.shots li.is-wide {
+  flex-basis: calc((100% - 64px) / 5 * 3.48); /* as tall as the phone screens */
+}
+
+.shots li.is-wide img {
+  aspect-ratio: 1440 / 900;
+  border-radius: 14px;
+}
+
 .shots img:hover {
   box-shadow: 0 0 0 1px var(--hair-strong), var(--shadow);
 }
@@ -2957,6 +3017,11 @@ button[aria-busy="true"] {
   .shots li {
     flex-basis: 62%;
     min-width: 0;
+  }
+
+  .shots li.is-wide {
+    flex-basis: 90%;
+    align-self: center;
   }
 }
 
@@ -3052,6 +3117,25 @@ button[aria-busy="true"] {
 
 .lightbox .gallery-btn.next {
   right: max(8px, calc(50% - 340px));
+}
+
+/* A landscape (Mac) screen: as wide as fits between the arrows, which move to the edges */
+.lightbox-stage img[src*="/mac-"] {
+  max-width: min(calc(100vw - 150px), 1200px);
+}
+
+.lightbox:has(img[src*="/mac-"]) .gallery-btn.prev {
+  left: 8px;
+}
+
+.lightbox:has(img[src*="/mac-"]) .gallery-btn.next {
+  right: 8px;
+}
+
+@media (max-width: 720px) {
+  .lightbox-stage img[src*="/mac-"] {
+    max-width: 92vw;
+  }
 }
 
 .lightbox-close {
