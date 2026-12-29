@@ -1,7 +1,8 @@
 # Design system
 
-The December 2026 redesign (`style.css?v=50`; v50 added the work section, app screens on the
-projects and app pages, steps in a row and the dark closing band). `style.css` is one file in one order: tokens, base,
+The December 2026 redesign (`style.css?v=52`; v50 added the work section, app screens on the
+projects and app pages, steps in a row and the dark closing band; v51 added the split headers,
+more space between sections and the services FAQ with a sticky heading; v52 made the header an ink bar, with a white menu sheet on phones and theme-color #111113). `style.css` is one file in one order: tokens, base,
 header, buttons, then one block per component in the order they appear on the pages, then motion
 and utilities. There are no override layers at the end: change a component where it is defined.
 The previous design (v47) is in git history.
@@ -71,7 +72,13 @@ dates use tabular figures.
   headline), trust strip of four numbers split by hairlines, packages, finder, our work (`#projects`),
   how it works (steps in a row) with the "why" band, CTA band. Client services stay first; the apps
   come after them as proof of the work.
-- Inner pages: `.page-hero` (eyebrow, h1, lead, promo note) then sections.
+- Inner pages: `.page-hero` (back link, eyebrow, h1, lead, promo note) then sections. From 961 px the
+  header splits: back link, eyebrow and title on the left, the lead on the right spanning their rows
+  (bottom-aligned with the title), promo note underneath. `.section-head` splits the same way
+  (h2 left, paragraph right). Both stack on smaller screens.
+- Section spacing `--section` is 48–96 px per side (96–192 px between sections).
+- Services: packages, steps in a row (`#process`), then `.faq-split` (sticky `.faq-head` on the left,
+  questions on the right; stacked at ≤860), closing band.
 - App pages: icon beside eyebrow and name (CSS grid with `display: contents` on the text wrapper,
   no extra markup), description, store buttons in **one row**, then the page tabs as an underlined
   tab bar. Content blocks are separated by hairlines. Story pages put each heading in a left column
